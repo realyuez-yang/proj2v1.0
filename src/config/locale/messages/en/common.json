@@ -1,8 +1,9 @@
 {
   "metadata": {
-    "title": "ShipAny Template Two",
-    "description": "ShipAny is a NextJS boilerplate for building AI SaaS startups. Ship Fast with a variety of templates and components.",
-    "keywords": "shipany, shipany-boilerplate, shipany-template-two-demo"
+    "appName": "IELTS StoryLab",
+    "title": "IELTS StoryLab | Part 2 AI Speaking Practice",
+    "description": "Build a reusable story bank, practise IELTS Speaking Part 2, and review an AI-estimated score with evidence from your answer.",
+    "keywords": "IELTS Speaking Part 2, IELTS speaking practice, story bank, AI speaking feedback"
   },
   "sign": {
     "sign_in_title": "Sign In",

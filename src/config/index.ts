@@ -7,16 +7,20 @@ export type ConfigMap = Record<string, string>;
 
 export const envConfigs: ConfigMap = {
   app_url: process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000',
-  app_name: process.env.NEXT_PUBLIC_APP_NAME ?? 'ShipAny App',
-  app_description: process.env.NEXT_PUBLIC_APP_DESCRIPTION ?? '',
-  app_logo: process.env.NEXT_PUBLIC_APP_LOGO ?? '/logo.png',
-  app_favicon: process.env.NEXT_PUBLIC_APP_FAVICON ?? '/favicon.ico',
+  app_name: process.env.NEXT_PUBLIC_APP_NAME ?? '雅思口语AI陪练',
+  app_description:
+    process.env.NEXT_PUBLIC_APP_DESCRIPTION ??
+    '用真实经历建立故事卡，通过题目适配、录音练习、反馈与复练准备雅思口语 Part 2。',
+  app_logo: process.env.NEXT_PUBLIC_APP_LOGO ?? '/logo.svg',
+  app_favicon: process.env.NEXT_PUBLIC_APP_FAVICON ?? '/favicon.svg',
   app_preview_image:
-    process.env.NEXT_PUBLIC_APP_PREVIEW_IMAGE ?? '/preview.png',
+    process.env.NEXT_PUBLIC_APP_PREVIEW_IMAGE ?? '/ielts-preview.png',
   theme: process.env.NEXT_PUBLIC_THEME ?? 'default',
   appearance: process.env.NEXT_PUBLIC_APPEARANCE ?? 'system',
   locale: process.env.NEXT_PUBLIC_DEFAULT_LOCALE ?? 'en',
   database_url: process.env.DATABASE_URL ?? '',
+  database_url_unpooled:
+    process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL || '',
   database_auth_token: process.env.DATABASE_AUTH_TOKEN ?? '',
   database_provider: process.env.DATABASE_PROVIDER ?? 'postgresql',
   db_schema_file: process.env.DB_SCHEMA_FILE ?? './src/config/db/schema.ts',

@@ -70,7 +70,11 @@ export function getMetadata(
     // app name
     let appName = options.appName;
     if (!appName) {
-      appName = envConfigs.app_name || '';
+      appName =
+        translatedMetadata.appName ||
+        defaultMetadata.appName ||
+        envConfigs.app_name ||
+        '';
     }
 
     return {
@@ -126,6 +130,7 @@ async function getTranslatedMetadata(metadataKey: string, locale: string) {
     title: t.has('title') ? t('title') : '',
     description: t.has('description') ? t('description') : '',
     keywords: t.has('keywords') ? t('keywords') : '',
+    appName: t.has('appName') ? t('appName') : '',
   };
 }
 

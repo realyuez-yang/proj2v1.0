@@ -9,3 +9,9 @@ node_modules
 .git
 vercel.json
 wrangler.toml
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.neon

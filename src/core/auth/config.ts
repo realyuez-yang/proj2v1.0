@@ -77,6 +77,29 @@ export async function getAuthOptions(configs: Record<string, string>) {
 
   return {
     ...authOptions,
+    user: {
+      ...authOptions.user,
+      changeEmail: {
+        enabled: Boolean(configs.resend_api_key),
+        sendChangeEmailVerification: async ({
+          user,
+          newEmail,
+          url,
+        }: {
+          user: { email: string };
+          newEmail: string;
+          url: string;
+        }) => {
+          const service = await getEmailService(configs);
+          const result = await service.sendEmail({
+            to: user.email,
+            subject: '确认修改邮箱 / Confirm email change',
+            text: `确认将账户邮箱改为 ${newEmail} / Confirm this email change:\n${url}`,
+          });
+          if (!result.success) throw new Error('Email delivery failed');
+        },
+      },
+    },
     // Add database connection only when actually needed (runtime)
     database: envConfigs.database_url
       ? drizzleAdapter(db(), {

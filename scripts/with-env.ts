@@ -14,8 +14,9 @@
  *   NODE_ENV - auto-select .env.{NODE_ENV}
  *
  * Priority: --env argument > ENV_FILE env var > .env.{NODE_ENV} > .env.development (default)
+ * Missing variables fall back to .env.local, then .env (first file wins).
  */
-import { execSync } from 'child_process';
+import { execFileSync } from 'child_process';
 
 // Parse command line arguments
 const args = process.argv.slice(2);
@@ -68,12 +69,14 @@ if (args.length === 0) {
 }
 
 const command = args.join(' ');
+const envFiles = [...new Set([envFile, '.env.local', '.env'])];
+const dotenvArgs = envFiles.flatMap((file) => ['-e', file]);
 
-console.log(`📄 Loading environment from: ${envFile}`);
+console.log(`📄 Loading environment from: ${envFiles.join(', ')}`);
 console.log(`▶️  Executing: ${command}\n`);
 
 try {
-  execSync(`dotenv -e ${envFile} -- ${command}`, {
+  execFileSync('dotenv', [...dotenvArgs, '--', ...args], {
     stdio: 'inherit',
     cwd: process.cwd(),
   });

@@ -1,423 +1,191 @@
 {
   "page": {
-    "show_sections": [
-      "hero",
-      "logos",
-      "introduce",
-      "benefits",
-      "usage",
-      "features",
-      "stats",
-      "testimonials",
-      "faq",
-      "cta"
-    ],
     "sections": {
       "hero": {
-        "id": "hero",
-        "title": "Ship AI Startups in hours, not days",
-        "highlight_text": "in hours",
-        "description": "ShipAny is a NextJS boilerplate for building AI SaaS startups.<br/>Ship Fast with a variety of templates and components.",
-        "announcement": {
-          "badge": "New",
-          "title": "🎉 ShipAny Template Two",
-          "url": "/pricing"
+        "eyebrow": "PART 2 SPEAKING PRACTICE",
+        "title": "Turn your real experiences into",
+        "highlight": "confident Part 2 answers",
+        "description": "For IELTS learners targeting Band 6–7: shape a small bank of true stories, adapt each one to related prompts, practise aloud, and use evidence-linked feedback to decide what to change next.",
+        "primary_button": {
+          "title": "Start my practice",
+          "url": "/practice?step=goal"
         },
-        "tip": "🎁 Special offer for the first 1000 users",
-        "buttons": [
-          {
-            "title": "Get Started",
-            "icon": "Zap",
-            "url": "/pricing",
-            "target": "_self",
-            "variant": "default"
-          },
-          {
-            "title": "Read Document",
-            "icon": "BookOpenText",
-            "url": "/docs",
-            "target": "_blank",
-            "variant": "outline"
-          }
+        "secondary_button": {
+          "title": "View a sample report",
+          "url": "/practice?step=report&example=1"
+        },
+        "trust_points": [
+          "Your facts stay yours",
+          "Feedback points to your own words",
+          "Practise, review, then answer again"
         ],
-        "show_avatars": true,
-        "avatars_tip": "999+ users are using ShipAny",
-        "show_award": false,
-        "image": {
-          "src": "/imgs/features/admin.png",
-          "alt": "hero",
-          "width": 1200,
-          "height": 800
-        },
-        "image_invert": {
-          "src": "/imgs/features/admin-dark.png",
-          "alt": "hero",
-          "width": 1200,
-          "height": 800
-        },
-        "background_image": {
-          "src": "/imgs/bg/tree.jpg",
-          "alt": "hero"
+        "preview": {
+          "window_label": "Interactive product preview · sample data",
+          "story_label": "STORY CARD 01",
+          "story_title": "Ms. Chen helped me prepare for a speech contest",
+          "story_meta": "Facts confirmed",
+          "story_points": [
+            "English teacher",
+            "Speech contest",
+            "Growing confidence"
+          ],
+          "mapping_label": "QUESTION MAPPING",
+          "mapping_count": "1 story · 3 prompts",
+          "mapped_questions": [
+            "Describe a teacher who inspired you",
+            "Describe a time when someone helped you",
+            "Describe a success that made you proud"
+          ],
+          "report_label": "PART 2 AI ESTIMATE",
+          "report_score": "5.5",
+          "report_caption": "Evidence found: past-tense agreement error"
         }
       },
-      "logos": {
-        "id": "logos",
-        "title": "ShipAny is built on the shoulders of giants",
+      "pain": {
+        "label": "WHY PREPARATION FEELS HARD",
+        "title": "You do not need forty memorised scripts",
+        "description": "The real challenge is turning what you already know into flexible speaking material, then knowing exactly what to practise next.",
         "items": [
           {
-            "title": "Next.js",
-            "image": {
-              "src": "/imgs/logos/nextjs.svg",
-              "alt": "Next.js"
-            }
+            "title": "Too many prompts, no clear starting point",
+            "description": "A long topic list creates busywork when you cannot see which experiences could cover several related prompts."
           },
           {
-            "title": "React",
-            "image": {
-              "src": "/imgs/logos/react.svg",
-              "alt": "React"
-            }
+            "title": "Real experiences, hard to organise in English",
+            "description": "You know what happened, but the people, turning point and result do not yet form a clear two-minute answer."
           },
           {
-            "title": "TailwindCSS",
-            "image": {
-              "src": "/imgs/logos/tailwindcss.svg",
-              "alt": "TailwindCSS"
-            }
-          },
-          {
-            "title": "Shadcn/UI",
-            "image": {
-              "src": "/imgs/logos/shadcn.svg",
-              "alt": "Shadcn/UI"
-            }
-          },
-          {
-            "title": "Vercel",
-            "image": {
-              "src": "/imgs/logos/vercel.svg",
-              "alt": "Vercel"
-            }
-          }
-        ]
-      },
-      "introduce": {
-        "block": "features-list",
-        "id": "introduce",
-        "title": "What is ShipAny",
-        "label": "Introduce",
-        "description": "ShipAny is a NextJS boilerplate for building AI SaaS startups, including templates, components, and documentation.",
-        "image": {
-          "src": "/imgs/features/landing-page.png",
-          "alt": "introduce"
-        },
-        "items": [
-          {
-            "title": "Ready-to-use Templates",
-            "description": "Choose from dozens of production-ready AI SaaS templates to quickly start your project.",
-            "icon": "RiNextjsFill",
-            "image": {
-              "src": "/imgs/features/1.png",
-              "alt": "introduce"
-            }
-          },
-          {
-            "title": "Infrastructure Setup",
-            "description": "Get instant access to scalable infrastructure with best practices built-in.",
-            "icon": "RiDatabase2Line",
-            "image": {
-              "src": "/imgs/features/2.png",
-              "alt": "introduce"
-            }
-          },
-          {
-            "title": "Quick Deployment",
-            "description": "Deploy your AI SaaS application to production in hours, not days.",
-            "icon": "RiCloudyFill",
-            "image": {
-              "src": "/imgs/features/3.png",
-              "alt": "introduce"
-            }
-          },
-          {
-            "title": "AI Integration",
-            "description": "Integrate AI into your project with ease using our built-in AI SDK.",
-            "icon": "RiRobot2Line",
-            "image": {
-              "src": "/imgs/features/4.png",
-              "alt": "introduce"
-            }
-          }
-        ],
-        "className": "bg-muted"
-      },
-      "benefits": {
-        "block": "features-accordion",
-        "id": "benefits",
-        "title": "Why Choose ShipAny",
-        "label": "Benefits",
-        "description": "Get everything you need to launch your AI startup - from ready-to-use templates to technical support.",
-        "items": [
-          {
-            "title": "Complete Framework",
-            "description": "Built on Next.js with authentication, payments, and AI integration - everything works out of the box.",
-            "icon": "RiNextjsFill",
-            "image": {
-              "src": "/imgs/features/user-billing.png",
-              "alt": "benefits"
-            }
-          },
-          {
-            "title": "Rich Templates Library",
-            "description": "Choose from various AI SaaS templates to kickstart your project - chatbots, image generation, and more.",
-            "icon": "RiClapperboardAiLine",
-            "image": {
-              "src": "/imgs/features/admin-settings.png",
-              "alt": "benefits"
-            }
-          },
-          {
-            "title": "Technical Guidance",
-            "description": "Get dedicated support and join our developer community to ensure your successful launch.",
-            "icon": "RiCodeFill",
-            "image": {
-              "src": "/imgs/features/landing-page.png",
-              "alt": "benefits"
-            }
+            "title": "A score alone does not tell you what to fix",
+            "description": "Useful feedback should connect each observation to something you actually said and suggest one practical next move."
           }
         ]
       },
       "usage": {
-        "block": "features-step",
-        "id": "usage",
-        "title": "How to Launch with ShipAny",
-        "description": "Get your AI SaaS startup running in three simple steps:",
-        "image": {
-          "src": "/imgs/features/1.png",
-          "alt": "usage"
-        },
-        "image_position": "left",
-        "text_align": "center",
+        "label": "A FOCUSED PRACTICE LOOP",
+        "title": "One story. Related prompts. A better second answer.",
+        "description": "The product is designed as a closed loop, so every screen moves you from a genuine experience towards another focused speaking attempt.",
         "items": [
           {
-            "title": "Get ShipAny",
-            "description": "Buy ShipAny with a one-time payment. Check your email for the code and documentation.",
-            "image": {
-              "src": "/imgs/features/5.png",
-              "alt": "usage"
-            }
+            "title": "Tell a true experience",
+            "description": "Start in the language that helps you remember clearly. Focused follow-up questions collect the people, setting, action and result without inventing facts.",
+            "tag": "3–5 guided questions"
           },
           {
-            "title": "Start Your Project",
-            "description": "Read the documentation and clone the code of ShipAny. Start building your AI SaaS startup.",
-            "image": {
-              "src": "/imgs/features/6.png",
-              "alt": "usage"
-            }
+            "title": "Build and map the story card",
+            "description": "Confirm the facts, then see what stays, what changes and which angle to emphasise when the same story is used for a related prompt.",
+            "tag": "Planned target: 3–6 cards"
           },
           {
-            "title": "Customize Your Project",
-            "description": "Modify the template with your data and contents. Specific AI functionality needs.",
-            "image": {
-              "src": "/imgs/features/7.png",
-              "alt": "usage"
-            }
-          },
-          {
-            "title": "Deploy to Production",
-            "description": "Deploy your project to production with a few steps and start serving customers immediately.",
-            "image": {
-              "src": "/imgs/features/8.png",
-              "alt": "usage"
-            }
-          }
-        ],
-        "className": "bg-muted"
-      },
-      "features": {
-        "id": "features",
-        "title": "Key Features of ShipAny",
-        "description": "Everything you need to launch your AI SaaS startup quickly and efficiently.",
-        "items": [
-          {
-            "title": "Next.js Boilerplate",
-            "description": "Production-ready Next.js templates with SEO-friendly structure and i18n support.",
-            "icon": "RiNextjsFill"
-          },
-          {
-            "title": "Authentication & Payments",
-            "description": "Integrated Google OAuth, one-tap login, and Stripe payment processing.",
-            "icon": "RiKey2Fill"
-          },
-          {
-            "title": "Data Infrastructure",
-            "description": "Built-in Supabase integration for reliable and scalable data storage.",
-            "icon": "RiDatabase2Line"
-          },
-          {
-            "title": "One-Click Deployment",
-            "description": "Seamless deployment to Vercel or Cloudflare with automated setup.",
-            "icon": "RiCloudy2Fill"
-          },
-          {
-            "title": "Business Analytics",
-            "description": "Integrated Google Analytics and Search Console for tracking growth.",
-            "icon": "RiBarChart2Line"
-          },
-          {
-            "title": "AI-Ready Infrastructure",
-            "description": "Pre-configured AI integration with built-in credits system and API sales.",
-            "icon": "RiRobot2Line"
+            "title": "Speak, review evidence, speak again",
+            "description": "Complete a timed answer, review the transcript-linked estimate, choose one improvement and make a second attempt with a clearer focus.",
+            "tag": "Part 2 practice"
           }
         ]
       },
-      "stats": {
-        "id": "stats",
-        "title": "People Love ShipAny",
-        "description": "for it's easy to use and fast to ship.",
+      "benefits": {
+        "label": "BUILT AROUND THE NEXT USEFUL ACTION",
+        "title": "Less template memorising, more deliberate speaking",
+        "description": "The experience stays compact: collect trustworthy material, understand how it transfers, and make feedback actionable.",
         "items": [
           {
-            "title": "999+",
-            "description": "Customers"
+            "title": "A reusable personal story bank",
+            "description": "Keep a small set of confirmed experiences with clear people, scenes, actions and outcomes instead of disconnected model answers.",
+            "tag": "Story first"
           },
           {
-            "title": "200+",
-            "description": "Blocks"
+            "title": "Mapping that explains what changes",
+            "description": "For each related prompt, see which facts remain useful and how the opening, focus and key sentence should shift.",
+            "tag": "One-to-many"
           },
           {
-            "title": "50+",
-            "description": "Templates"
-          }
-        ],
-        "className": "bg-muted"
-      },
-      "testimonials": {
-        "id": "testimonials",
-        "title": "What Users Say About ShipAny",
-        "description": "Hear from developers and founders who launched their AI startups with ShipAny.",
-        "items": [
-          {
-            "name": "David Chen",
-            "role": "Founder of AIWallpaper.shop",
-            "quote": "ShipAny saved us months of development time. We launched our AI wallpaper business in just 2 days and got our first paying customer within a week!",
-            "image": {
-              "src": "/imgs/avatars/1.png",
-              "alt": "david"
-            }
+            "title": "Four-dimension estimate with evidence",
+            "description": "Review an AI estimate for fluency, lexical resource, grammar and pronunciation, with observations tied to the sample transcript.",
+            "tag": "Evidence linked"
           },
           {
-            "name": "Rachel Kim",
-            "role": "CTO at HeyBeauty.ai",
-            "quote": "The pre-built AI infrastructure is a game-changer. We didn't have to worry about architecture - just focused on our AI beauty tech and went live fast.",
-            "image": {
-              "src": "/imgs/avatars/2.png",
-              "alt": "rachel"
-            }
-          },
-          {
-            "name": "Marcus Thompson",
-            "role": "Solo Developer",
-            "quote": "As a solo developer, ShipAny gave me everything I needed - auth, payments, AI integration, and beautiful UI. Launched my SaaS in a weekend!",
-            "image": {
-              "src": "/imgs/avatars/3.png",
-              "alt": "marcus"
-            }
-          },
-          {
-            "name": "Sofia Garcia",
-            "role": "CEO of Melodisco",
-            "quote": "The templates are production-ready and highly customizable. We built our AI music platform in hours instead of months. Incredible time-to-market!",
-            "image": {
-              "src": "/imgs/avatars/4.png",
-              "alt": "sofia"
-            }
-          },
-          {
-            "name": "James Wilson",
-            "role": "Tech Lead at GPTs.works",
-            "quote": "ShipAny's infrastructure is rock-solid. We scaled from 0 to 10k users without touching the backend. Best investment for our AI startup.",
-            "image": {
-              "src": "/imgs/avatars/5.png",
-              "alt": "james"
-            }
-          },
-          {
-            "name": "Anna Zhang",
-            "role": "Startup Founder",
-            "quote": "From idea to launch in 3 days! ShipAny's templates and deployment tools made it possible to test our AI business concept incredibly fast.",
-            "image": {
-              "src": "/imgs/avatars/6.png",
-              "alt": "anna"
-            }
+            "title": "A second attempt with one focus",
+            "description": "Turn the report into a concrete speaking goal, then answer again while the story and suggested change are still fresh.",
+            "tag": "Practice loop"
           }
         ]
+      },
+      "report": {
+        "label": "EVIDENCE BEFORE ADVICE",
+        "title": "See what affected the estimate — in the words you actually used",
+        "description": "This fixed sample uses the same Ms. Chen response shown in the practice workspace. It demonstrates how one observation is linked to an exact transcript excerpt.",
+        "sample_badge": "ILLUSTRATIVE SAMPLE",
+        "score_label": "PART 2 AI ESTIMATE",
+        "score": "5.5",
+        "score_note": "fixed sample",
+        "dimensions": [
+          {
+            "title": "Fluency and coherence",
+            "short": "FC",
+            "score": "5.5"
+          },
+          {
+            "title": "Lexical resource",
+            "short": "LR",
+            "score": "5.5"
+          },
+          {
+            "title": "Grammar range and accuracy",
+            "short": "GRA",
+            "score": "5.5"
+          },
+          {
+            "title": "Pronunciation",
+            "short": "P",
+            "score": "6.0"
+          }
+        ],
+        "evidence_label": "EVIDENCE FROM THE TRANSCRIPT",
+        "evidence_quote": "And then she encourage me to practise after class.",
+        "issue_label": "WHAT AFFECTED THE ESTIMATE",
+        "issue": "The past form should be “encouraged”. The error is understandable, but it reduces grammatical accuracy.",
+        "suggestion_label": "NEXT PRACTICE FOCUS",
+        "suggestion": "Stabilise past-tense forms, then use “who” and “because” to connect the teacher’s actions with their impact.",
+        "disclaimer": "Scores are AI estimates for this fixed Part 2 sample, not official IELTS results or a complete Speaking score."
       },
       "faq": {
-        "id": "faq",
-        "title": "Frequently Asked Questions About ShipAny",
-        "description": "Have another question? Contact us on Discord or by email.",
+        "label": "COMMON QUESTIONS",
+        "title": "Know what this practice is — and what it is not",
+        "description": "Clear boundaries make the feedback easier to use responsibly.",
         "items": [
           {
-            "question": "What exactly is ShipAny and how does it work?",
-            "answer": "ShipAny is a comprehensive NextJS boilerplate designed specifically for building AI SaaS startups. It provides ready-to-use templates, infrastructure setup, and deployment tools that help you launch your AI business in hours instead of days."
+            "question": "Who is this practice designed for?",
+            "answer": "It is designed for IELTS learners targeting roughly Band 6–7 who have around 2–8 weeks to practise and want a focused Part 2 routine. It is not a promise of a particular score."
           },
           {
-            "question": "Do I need advanced technical skills to use ShipAny?",
-            "answer": "While basic programming knowledge is helpful, ShipAny is designed to be developer-friendly. Our templates and documentation make it easy to get started, even if you're not an expert in AI or cloud infrastructure."
+            "question": "Does it provide official IELTS questions or scores?",
+            "answer": "No. Practice prompts are selected adaptations of public, seasonal practice themes. Any score shown is an AI estimate for one Part 2 response, not an official IELTS result or complete Speaking score."
           },
           {
-            "question": "What types of AI SaaS can I build with ShipAny?",
-            "answer": "ShipAny supports a wide range of AI applications, from content generation to data analysis tools. Our templates cover popular use cases like AI chatbots, content generators, image processing apps, and more."
+            "question": "How can one story answer several prompts?",
+            "answer": "The facts stay the same. You change the opening, the detail you emphasise and the key sentence so the response directly answers a related prompt without inventing a new experience."
           },
           {
-            "question": "How long does it typically take to launch with ShipAny?",
-            "answer": "With ShipAny, you can have a working prototype in hours and a production-ready application in hours. Our one-click deployment and pre-configured infrastructure significantly reduce the traditional months-long development cycle."
+            "question": "Must I speak English from the first screen?",
+            "answer": "No. Story collection can begin in Chinese, English or a natural mix so the facts are accurate. The timed Part 2 answer itself is practised in English."
           },
           {
-            "question": "What's included in the ShipAny infrastructure?",
-            "answer": "ShipAny provides a complete infrastructure stack including authentication, database setup, API integration, payment processing, and scalable cloud deployment. Everything is pre-configured following industry best practices."
-          },
-          {
-            "question": "Can I customize the templates to match my brand?",
-            "answer": "Absolutely! All ShipAny templates are fully customizable. You can modify the design, features, and functionality to match your brand identity and specific business requirements while maintaining the robust underlying infrastructure."
+            "question": "What does the initial product plan cover?",
+            "answer": "The initial scope focuses on the Part 2 closed loop. Around 40 selected seasonal practice prompts and 3–6 reusable story cards are planning targets, so actual availability may evolve during development."
           }
         ]
       },
       "cta": {
-        "id": "cta",
-        "title": "Ship your first AI SaaS Startup",
-        "description": "Start from here, ship with ShipAny.",
-        "buttons": [
-          {
-            "title": "Get ShipAny",
-            "url": "https://shipany.ai",
-            "target": "_blank",
-            "icon": "Zap"
-          },
-          {
-            "title": "Read Document",
-            "url": "/docs",
-            "target": "_blank",
-            "variant": "outline",
-            "icon": "BookOpenText"
-          }
-        ],
-        "className": "bg-muted"
-      },
-      "subscribe": {
-        "id": "subscribe",
-        "title": "Subscribe to our newsletter",
-        "description": "Get the latest news and updates from ShipAny.",
-        "submit": {
-          "input": {
-            "placeholder": "Enter your email"
-          },
-          "button": {
-            "title": "Subscribe"
-          },
-          "action": "/api/subscribe"
+        "eyebrow": "START WITH ONE REAL EXPERIENCE",
+        "title": "Build the story you can actually speak about",
+        "description": "You do not need a perfect answer to begin. Choose a genuine moment, confirm the facts, and take it through one complete practice loop.",
+        "primary_button": {
+          "title": "Start my practice",
+          "url": "/practice?step=goal"
         },
-        "className": "bg-muted"
+        "secondary_button": {
+          "title": "View a sample report",
+          "url": "/practice?step=report&example=1"
+        }
       }
     }
   }

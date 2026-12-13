@@ -1,8 +1,9 @@
 {
   "metadata": {
-    "title": "ShipAny 模板二",
-    "description": "ShipAny 是用于构建 AI SaaS 创业项目的 NextJS 脚手架。提供丰富模板和组件，助您快速上线产品。",
-    "keywords": "shipany, shipany-boilerplate, shipany-template-two-demo"
+    "appName": "雅思口语AI陪练",
+    "title": "雅思口语AI陪练 | Part 2 故事练习与反馈",
+    "description": "用真实经历建立可复用的故事库，练习雅思口语 Part 2，并查看关联原句证据的 AI 预估反馈。",
+    "keywords": "雅思口语,雅思口语Part 2,口语陪练,故事库,AI口语反馈"
   },
   "sign": {
     "sign_in_title": "登录",

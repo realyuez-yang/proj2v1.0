@@ -42,3 +42,10 @@ yarn-error.log*
 wrangler.toml
 wrangler.toml.example
 
+
+.env*
+.dev.vars
+.neon
+.pnpm-store
+.git
+.claude

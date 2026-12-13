@@ -1,0 +1,1195 @@
+.ielts-landing {
+  --home-ink: #172044;
+  --home-muted: #65708d;
+  --home-indigo: #5555e7;
+  --home-indigo-dark: #4141c7;
+  --home-indigo-soft: #eeedff;
+  --home-coral: #ff7b6b;
+  --home-line: #e4e6f1;
+  --home-wash: #f7f7ff;
+  overflow: hidden;
+  background: #fff;
+  color: var(--home-ink);
+}
+
+.ielts-page-width {
+  width: min(1180px, calc(100% - 80px));
+  margin-inline: auto;
+}
+
+.ielts-hero {
+  position: relative;
+  isolation: isolate;
+  padding: 94px 0 104px;
+  background:
+    radial-gradient(circle at 18% 10%, rgb(238 237 255 / 88%), transparent 30%),
+    linear-gradient(180deg, #fbfbff 0%, #f7f7ff 72%, #fff 100%);
+}
+
+.ielts-orb {
+  position: absolute;
+  z-index: -1;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: blur(1px);
+}
+
+.ielts-orb-one {
+  top: 6%;
+  right: -120px;
+  width: 420px;
+  height: 420px;
+  background: rgb(85 85 231 / 8%);
+}
+
+.ielts-orb-two {
+  bottom: 8%;
+  left: -70px;
+  width: 180px;
+  height: 180px;
+  border: 42px solid rgb(255 123 107 / 9%);
+}
+
+.ielts-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(500px, 1.08fr);
+  align-items: center;
+  gap: clamp(48px, 7vw, 96px);
+}
+
+.ielts-home-eyebrow,
+.ielts-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--home-indigo);
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.ielts-home-eyebrow svg {
+  width: 17px;
+  height: 17px;
+}
+
+.ielts-hero-copy h1 {
+  max-width: 690px;
+  margin: 23px 0 24px;
+  color: var(--home-ink);
+  font-size: clamp(46px, 5.35vw, 70px);
+  font-weight: 780;
+  line-height: 1.08;
+  letter-spacing: -3.1px;
+}
+
+.ielts-hero-copy h1 span {
+  display: block;
+  margin-top: 8px;
+  color: var(--home-indigo);
+}
+
+.ielts-hero-description {
+  max-width: 660px;
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 18px;
+  line-height: 1.82;
+}
+
+.ielts-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.ielts-home-button {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 23px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.ielts-home-button:hover {
+  transform: translateY(-2px);
+}
+
+.ielts-home-button-primary {
+  background: var(--home-indigo);
+  color: #fff;
+  box-shadow: 0 12px 30px rgb(85 85 231 / 20%);
+}
+
+.ielts-home-button-primary:hover {
+  background: var(--home-indigo-dark);
+  color: #fff;
+  box-shadow: 0 16px 34px rgb(85 85 231 / 25%);
+}
+
+.ielts-home-button-secondary {
+  border-color: #d9dbea;
+  background: rgb(255 255 255 / 82%);
+  color: var(--home-ink);
+}
+
+.ielts-home-button-secondary:hover {
+  border-color: #b9b9e8;
+  background: #fff;
+  color: var(--home-indigo-dark);
+}
+
+.ielts-trust-list {
+  display: flex;
+  align-items: center;
+  gap: 9px 18px;
+  margin: 25px 0 0;
+  padding: 0;
+  color: #737c98;
+  font-size: 13px;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.ielts-trust-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ielts-trust-list svg {
+  width: 15px;
+  height: 15px;
+  color: var(--home-indigo);
+  stroke-width: 2.5;
+}
+
+.ielts-product-preview {
+  position: relative;
+}
+
+.ielts-product-preview::before,
+.ielts-product-preview::after {
+  position: absolute;
+  z-index: -1;
+  content: '';
+}
+
+.ielts-product-preview::before {
+  inset: 8% -7% -8% 10%;
+  border-radius: 40px;
+  background: linear-gradient(145deg, #dedcff, #f8e9f0);
+  transform: rotate(2.5deg);
+}
+
+.ielts-product-preview::after {
+  top: -24px;
+  right: -28px;
+  width: 84px;
+  height: 84px;
+  border: 17px solid rgb(255 123 107 / 42%);
+  border-radius: 999px;
+}
+
+.ielts-preview-window {
+  overflow: hidden;
+  border: 1px solid rgb(218 220 237 / 92%);
+  border-radius: 24px;
+  background: rgb(255 255 255 / 93%);
+  box-shadow:
+    0 38px 80px rgb(42 44 96 / 14%),
+    0 3px 10px rgb(42 44 96 / 6%);
+  backdrop-filter: blur(12px);
+}
+
+.ielts-window-bar {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--home-line);
+  background: #fafaff;
+}
+
+.ielts-window-bar > div {
+  display: flex;
+  gap: 6px;
+}
+
+.ielts-window-bar > div span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d7d9e7;
+}
+
+.ielts-window-bar > div span:first-child {
+  background: var(--home-coral);
+}
+
+.ielts-window-bar p {
+  margin: 0;
+  color: #7b829b;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.ielts-preview-body {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+}
+
+.ielts-story-card,
+.ielts-mapping-card,
+.ielts-mini-report {
+  border: 1px solid var(--home-line);
+  border-radius: 15px;
+  background: #fff;
+}
+
+.ielts-story-card {
+  padding: 18px 20px 19px;
+  background: linear-gradient(135deg, #fff 20%, #f8f7ff 100%);
+}
+
+.ielts-card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #737b97;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.8px;
+}
+
+.ielts-status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #3d8a72;
+  letter-spacing: 0;
+}
+
+.ielts-status-dot svg {
+  width: 12px;
+  height: 12px;
+  fill: #dff5ed;
+}
+
+.ielts-story-card h3 {
+  margin: 13px 0 14px;
+  font-size: 19px;
+  font-weight: 720;
+  line-height: 1.45;
+  letter-spacing: -0.25px;
+}
+
+.ielts-story-card ul {
+  display: flex;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.ielts-story-card li {
+  padding: 5px 9px;
+  border: 1px solid #e0dffc;
+  border-radius: 7px;
+  background: #f3f2ff;
+  color: #5355a3;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.ielts-mapping-card {
+  padding: 16px 18px;
+}
+
+.ielts-mapping-count {
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: #fff0ed;
+  color: #b95c4e;
+  letter-spacing: 0;
+}
+
+.ielts-question-stack {
+  display: grid;
+  gap: 0;
+  margin-top: 10px;
+}
+
+.ielts-question-stack > div {
+  display: grid;
+  grid-template-columns: 27px 1fr;
+  align-items: start;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #ececf4;
+}
+
+.ielts-question-stack > div:last-child {
+  border-bottom: 0;
+}
+
+.ielts-question-stack span {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--home-indigo-soft);
+  color: var(--home-indigo);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.ielts-question-stack p {
+  margin: 2px 0 0;
+  color: #424b68;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ielts-mini-report {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 76px;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 18px;
+  border-color: #dcdaf9;
+  background: #f7f6ff;
+}
+
+.ielts-mini-report > div:first-child {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.ielts-mini-report > div:first-child span {
+  grid-column: 1 / -1;
+  color: #7a7b9d;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.7px;
+}
+
+.ielts-mini-report strong {
+  color: var(--home-indigo);
+  font-size: 25px;
+  line-height: 1;
+}
+
+.ielts-mini-report p {
+  margin: 0;
+  color: #626b88;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ielts-mini-bars {
+  display: flex;
+  height: 34px;
+  align-items: end;
+  gap: 5px;
+}
+
+.ielts-mini-bars span {
+  width: 9px;
+  border-radius: 4px 4px 2px 2px;
+  background: var(--home-indigo);
+}
+
+.ielts-mini-bars span:nth-child(1) {
+  height: 54%;
+}
+
+.ielts-mini-bars span:nth-child(2) {
+  height: 82%;
+}
+
+.ielts-mini-bars span:nth-child(3) {
+  height: 66%;
+}
+
+.ielts-mini-bars span:nth-child(4) {
+  height: 92%;
+  background: var(--home-coral);
+}
+
+.ielts-section {
+  padding: 108px 0;
+}
+
+.ielts-home-section-heading {
+  max-width: 720px;
+  margin-bottom: 50px;
+}
+
+.ielts-home-section-heading h2,
+.ielts-report-copy h2,
+.ielts-cta-card h2 {
+  margin: 15px 0 17px;
+  color: var(--home-ink);
+  font-size: clamp(34px, 4vw, 50px);
+  font-weight: 760;
+  line-height: 1.2;
+  letter-spacing: -1.7px;
+}
+
+.ielts-home-section-heading > p,
+.ielts-report-copy > p {
+  max-width: 680px;
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 17px;
+  line-height: 1.82;
+}
+
+.ielts-card-grid,
+.ielts-benefits-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.ielts-card-grid-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ielts-pain-card,
+.ielts-benefit-card {
+  padding: 30px;
+  border: 1px solid var(--home-line);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.ielts-pain-card {
+  min-height: 250px;
+}
+
+.ielts-icon-tile {
+  display: inline-grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--home-indigo-soft);
+  color: var(--home-indigo);
+}
+
+.ielts-icon-tile svg {
+  width: 21px;
+  height: 21px;
+}
+
+.ielts-pain-card:nth-child(2) .ielts-icon-tile,
+.ielts-benefit-card:nth-child(3) .ielts-icon-tile {
+  background: #fff0ed;
+  color: #c96758;
+}
+
+.ielts-pain-card h3,
+.ielts-step h3,
+.ielts-benefit-card h3 {
+  margin: 24px 0 11px;
+  color: var(--home-ink);
+  font-size: 21px;
+  font-weight: 720;
+  line-height: 1.42;
+  letter-spacing: -0.35px;
+}
+
+.ielts-pain-card p,
+.ielts-step p,
+.ielts-benefit-card p {
+  margin: 0;
+  color: var(--home-muted);
+  font-size: 15px;
+  line-height: 1.78;
+}
+
+.ielts-steps-section {
+  background: var(--home-wash);
+}
+
+.ielts-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 54px;
+}
+
+.ielts-step {
+  position: relative;
+  min-height: 340px;
+  padding: 32px;
+  border: 1px solid #e1e1f1;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.ielts-step:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  right: -40px;
+  width: 25px;
+  height: 1px;
+  background: #bfc0dc;
+  content: '';
+}
+
+.ielts-step-number {
+  position: absolute;
+  top: 24px;
+  right: 25px;
+  color: #e1e1ef;
+  font-size: 37px;
+  font-weight: 780;
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.ielts-step-tag,
+.ielts-benefit-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 27px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: #f0efff;
+  color: #5657a6;
+  font-size: 12px;
+  font-weight: 680;
+}
+
+.ielts-step-tag {
+  margin-top: 20px;
+}
+
+.ielts-benefits-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ielts-benefit-card {
+  min-height: 256px;
+  padding: 32px;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.ielts-benefit-card:hover {
+  border-color: #cbcbed;
+  box-shadow: 0 18px 44px rgb(46 48 101 / 8%);
+  transform: translateY(-3px);
+}
+
+.ielts-benefit-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.ielts-report-section {
+  background: #1c2448;
+  color: #fff;
+}
+
+.ielts-report-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(560px, 1.28fr);
+  align-items: center;
+  gap: clamp(50px, 7vw, 90px);
+}
+
+.ielts-report-copy h2 {
+  color: #fff;
+}
+
+.ielts-report-copy > p {
+  color: #c7cce0;
+}
+
+.ielts-report-section .ielts-section-label {
+  color: #aaa8ff;
+}
+
+.ielts-report-promise {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 27px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / 13%);
+  color: #c7cce0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ielts-report-promise svg {
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+  color: #aaa8ff;
+  flex: 0 0 auto;
+}
+
+.ielts-report-card {
+  padding: 26px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 22px;
+  background: #fff;
+  color: var(--home-ink);
+  box-shadow: 0 34px 80px rgb(7 10 32 / 28%);
+}
+
+.ielts-report-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 21px;
+  border-bottom: 1px solid var(--home-line);
+}
+
+.ielts-report-card-header > span {
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #fff0ed;
+  color: #b85c4d;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.7px;
+}
+
+.ielts-report-card-header > div {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  gap: 1px 7px;
+  text-align: right;
+}
+
+.ielts-report-card-header p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #7a8199;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.5px;
+}
+
+.ielts-report-card-header strong {
+  color: var(--home-indigo);
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.ielts-report-card-header small {
+  color: #878da1;
+  font-size: 11px;
+}
+
+.ielts-score-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin: 18px 0;
+}
+
+.ielts-score-grid > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px 7px;
+  padding: 13px;
+  border: 1px solid #e6e7f1;
+  border-radius: 11px;
+  background: #fafaff;
+}
+
+.ielts-score-grid span {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--home-indigo-soft);
+  color: var(--home-indigo);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.ielts-score-grid p {
+  margin: 1px 0 0;
+  color: #707792;
+  font-size: 10px;
+  line-height: 1.25;
+}
+
+.ielts-score-grid strong {
+  grid-column: 1 / -1;
+  color: var(--home-ink);
+  font-size: 17px;
+}
+
+.ielts-evidence-card {
+  padding: 20px;
+  border: 1px solid #dcdcf0;
+  border-radius: 14px;
+  background: #f8f8ff;
+}
+
+.ielts-evidence-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--home-indigo);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.7px;
+}
+
+.ielts-evidence-label svg {
+  width: 15px;
+  height: 15px;
+}
+
+.ielts-evidence-card blockquote {
+  margin: 14px 0 18px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--home-coral);
+  background: #fff;
+  color: #38415f;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.ielts-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ielts-evidence-grid > div {
+  padding: 14px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.ielts-evidence-grid span {
+  color: #777e97;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.5px;
+}
+
+.ielts-evidence-grid p {
+  margin: 6px 0 0;
+  color: #3f4865;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.ielts-faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(500px, 1.25fr);
+  align-items: start;
+  gap: clamp(55px, 8vw, 112px);
+}
+
+.ielts-faq-layout .ielts-home-section-heading {
+  position: sticky;
+  top: 120px;
+  margin-bottom: 0;
+}
+
+.ielts-faq-list {
+  border-top: 1px solid var(--home-line);
+}
+
+.ielts-faq-list details {
+  border-bottom: 1px solid var(--home-line);
+}
+
+.ielts-faq-list summary {
+  display: flex;
+  min-height: 82px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--home-ink);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ielts-faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.ielts-faq-list summary span {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--home-indigo-soft);
+  color: var(--home-indigo);
+  font-size: 20px;
+  font-weight: 450;
+  transition: transform 180ms ease;
+  flex: 0 0 auto;
+}
+
+.ielts-faq-list details[open] summary span {
+  transform: rotate(45deg);
+}
+
+.ielts-faq-list details > p {
+  margin: -5px 48px 25px 0;
+  color: var(--home-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.ielts-final-cta {
+  padding-top: 18px;
+}
+
+.ielts-cta-card {
+  position: relative;
+  overflow: hidden;
+  padding: 76px 9%;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 93% 13%, rgb(255 255 255 / 14%), transparent 24%),
+    linear-gradient(135deg, #5050da, #3939ae);
+  color: #fff;
+}
+
+.ielts-cta-card::after {
+  position: absolute;
+  right: -45px;
+  bottom: -100px;
+  width: 240px;
+  height: 240px;
+  border: 45px solid rgb(255 123 107 / 18%);
+  border-radius: 50%;
+  content: '';
+}
+
+.ielts-cta-card .ielts-home-eyebrow,
+.ielts-cta-card h2,
+.ielts-cta-card p,
+.ielts-cta-card .ielts-actions {
+  position: relative;
+  z-index: 1;
+}
+
+.ielts-cta-card .ielts-home-eyebrow {
+  color: #d7d7ff;
+}
+
+.ielts-cta-card h2 {
+  max-width: 700px;
+  margin-top: 17px;
+  color: #fff;
+}
+
+.ielts-cta-card p {
+  max-width: 630px;
+  margin: 0;
+  color: #dedfff;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.ielts-cta-mark {
+  position: absolute;
+  top: 55px;
+  right: 9%;
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 23%);
+  border-radius: 21px;
+  background: rgb(255 255 255 / 11%);
+  color: #fff;
+}
+
+.ielts-cta-mark svg {
+  width: 29px;
+  height: 29px;
+}
+
+.ielts-home-button-on-dark {
+  border-color: rgb(255 255 255 / 42%);
+  background: transparent;
+  color: #fff;
+}
+
+.ielts-home-button-on-dark:hover {
+  border-color: #fff;
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+}
+
+@media (max-width: 1050px) {
+  .ielts-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ielts-hero-copy {
+    max-width: 800px;
+  }
+
+  .ielts-product-preview {
+    width: min(720px, 92%);
+  }
+
+  .ielts-steps-grid {
+    gap: 18px;
+  }
+
+  .ielts-step:not(:last-child)::after {
+    display: none;
+  }
+
+  .ielts-report-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ielts-report-copy {
+    max-width: 720px;
+  }
+
+  .ielts-faq-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .ielts-faq-layout .ielts-home-section-heading {
+    position: static;
+  }
+}
+
+@media (max-width: 780px) {
+  .ielts-page-width {
+    width: min(100% - 40px, 620px);
+  }
+
+  .ielts-hero {
+    padding: 68px 0 82px;
+  }
+
+  .ielts-hero-grid {
+    gap: 54px;
+  }
+
+  .ielts-hero-copy h1 {
+    font-size: clamp(40px, 12vw, 56px);
+    letter-spacing: -2.3px;
+  }
+
+  .ielts-hero-description {
+    font-size: 17px;
+  }
+
+  .ielts-product-preview {
+    width: 100%;
+  }
+
+  .ielts-section {
+    padding: 78px 0;
+  }
+
+  .ielts-home-section-heading {
+    margin-bottom: 36px;
+  }
+
+  .ielts-home-section-heading h2,
+  .ielts-report-copy h2,
+  .ielts-cta-card h2 {
+    font-size: clamp(31px, 9vw, 42px);
+    letter-spacing: -1.25px;
+  }
+
+  .ielts-card-grid-three,
+  .ielts-steps-grid,
+  .ielts-benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ielts-pain-card,
+  .ielts-step,
+  .ielts-benefit-card {
+    min-height: auto;
+  }
+
+  .ielts-score-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ielts-cta-card {
+    padding: 62px 38px;
+  }
+
+  .ielts-cta-mark {
+    top: 40px;
+    right: 36px;
+    width: 55px;
+    height: 55px;
+  }
+
+  .ielts-cta-card .ielts-home-eyebrow {
+    padding-right: 80px;
+  }
+}
+
+@media (max-width: 520px) {
+  .ielts-page-width {
+    width: calc(100% - 32px);
+  }
+
+  .ielts-home-eyebrow,
+  .ielts-section-label {
+    font-size: 12px;
+  }
+
+  .ielts-hero-copy h1 {
+    margin-top: 18px;
+    font-size: 40px;
+    letter-spacing: -1.8px;
+  }
+
+  .ielts-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ielts-home-button {
+    width: 100%;
+  }
+
+  .ielts-trust-list {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ielts-preview-body {
+    padding: 14px;
+  }
+
+  .ielts-preview-window {
+    border-radius: 18px;
+  }
+
+  .ielts-window-bar {
+    padding: 0 14px;
+  }
+
+  .ielts-window-bar > div {
+    display: none;
+  }
+
+  .ielts-window-bar p {
+    width: 100%;
+    text-align: center;
+  }
+
+  .ielts-card-topline {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .ielts-mini-report {
+    grid-template-columns: auto 1fr;
+  }
+
+  .ielts-mini-bars {
+    display: none;
+  }
+
+  .ielts-pain-card,
+  .ielts-step,
+  .ielts-benefit-card,
+  .ielts-report-card {
+    padding: 23px;
+  }
+
+  .ielts-report-card-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ielts-report-card-header > div {
+    text-align: left;
+  }
+
+  .ielts-score-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ielts-evidence-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ielts-faq-list summary {
+    min-height: 76px;
+    font-size: 16px;
+  }
+
+  .ielts-faq-list details > p {
+    margin-right: 0;
+  }
+
+  .ielts-cta-card {
+    padding: 50px 24px 32px;
+    border-radius: 22px;
+  }
+
+  .ielts-cta-mark {
+    display: none;
+  }
+
+  .ielts-cta-card .ielts-home-eyebrow {
+    padding-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ielts-home-button,
+  .ielts-benefit-card,
+  .ielts-faq-list summary span {
+    transition: none;
+  }
+}

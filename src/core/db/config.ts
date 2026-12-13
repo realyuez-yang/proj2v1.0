@@ -4,7 +4,10 @@ import { envConfigs } from '@/config';
 
 // get db credentials
 const dbCredentials: { url: string; authToken?: string } = {
-  url: envConfigs.database_url ?? '',
+  url:
+    envConfigs.database_provider === 'postgresql'
+      ? envConfigs.database_url_unpooled
+      : envConfigs.database_url,
 };
 if (envConfigs.database_auth_token) {
   dbCredentials.authToken = envConfigs.database_auth_token;
