@@ -29,7 +29,17 @@ const nextConfig = {
     ],
   },
   async redirects() {
-    return [];
+    return process.env.VERCEL_ENV === 'production' &&
+      process.env.NEXT_PUBLIC_APP_URL === 'https://aieltutor.com'
+      ? [
+          {
+            source: '/:path*',
+            has: [{ type: 'host', value: 'ielts-storylab.vercel.app' }],
+            destination: 'https://aieltutor.com/:path*',
+            permanent: true,
+          },
+        ]
+      : [];
   },
   async headers() {
     return [

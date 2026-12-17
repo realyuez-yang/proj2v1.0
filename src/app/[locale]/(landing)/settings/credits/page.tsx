@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
+import { pricingPageEnabled } from '@/config';
 import { Empty } from '@/shared/blocks/common';
 import { PanelCard } from '@/shared/blocks/panel';
 import { TableCard } from '@/shared/blocks/table';
@@ -121,14 +122,18 @@ export default async function CreditsPage({
     <div className="space-y-8">
       <PanelCard
         title={t('view.title')}
-        buttons={[
-          {
-            title: t('view.buttons.purchase'),
-            url: '/pricing',
-            target: '_blank',
-            icon: 'Coins',
-          },
-        ]}
+        buttons={
+          pricingPageEnabled
+            ? [
+                {
+                  title: t('view.buttons.purchase'),
+                  url: '/pricing',
+                  target: '_blank',
+                  icon: 'Coins',
+                },
+              ]
+            : []
+        }
         className="max-w-md"
       >
         <div className="text-primary text-3xl font-bold">

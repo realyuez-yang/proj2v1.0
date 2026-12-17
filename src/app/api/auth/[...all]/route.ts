@@ -1,6 +1,8 @@
 import { toNextJsHandler } from 'better-auth/next-js';
 
 import { getAuth } from '@/core/auth';
+import { protectAuthPost } from '@/core/auth/protect-post';
+import { securityError } from '@/core/auth/security-response';
 import { isCloudflareWorker } from '@/shared/lib/env';
 import { enforceMinIntervalRateLimit } from '@/shared/lib/rate-limit';
 
@@ -28,9 +30,25 @@ export async function POST(request: Request) {
     return limited;
   }
 
-  const auth = await getAuth();
-  const handler = toNextJsHandler(auth.handler);
-  return handler.POST(request);
+  let authPromise: ReturnType<typeof getAuth> | undefined;
+  const getRequestAuth = () => (authPromise ??= getAuth());
+  try {
+    return await protectAuthPost(
+      request,
+      getRequestAuth,
+      async (guardedRequest) => {
+        const auth = await getRequestAuth();
+        return toNextJsHandler(auth.handler).POST(guardedRequest);
+      }
+    );
+  } catch {
+    console.error('[auth-security] auth request failed');
+    return securityError(
+      503,
+      'AUTH_UNAVAILABLE',
+      'Unable to process your request. Please try again.'
+    );
+  }
 }
 
 export async function GET(request: Request) {

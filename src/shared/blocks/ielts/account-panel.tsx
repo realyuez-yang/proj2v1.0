@@ -4,6 +4,12 @@ import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 
 import { authClient } from '@/core/auth/client';
+import { Link } from '@/core/i18n/navigation';
+import {
+  postAccountSecurity,
+  SecurityChallenge,
+  securityMessage,
+} from '@/shared/blocks/sign/security-challenge';
 
 type Props = {
   zh: boolean;
@@ -56,6 +62,7 @@ export function AccountPanel(p: Props) {
   const [avatar, setAvatar] = useState(p.image);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
+  const [challengeReset, setChallengeReset] = useState(0);
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -72,24 +79,29 @@ export function AccountPanel(p: Props) {
           image: avatar || null,
         });
       } else if (form.id === 'email') {
-        result = await authClient.changeEmail({
-          newEmail: String(data.get('email')),
-          callbackURL: location.pathname,
-        });
-        message = p.verified
-          ? t(
-              '确认邮件已发送到当前邮箱，请查看收件箱。',
-              'Check your current inbox to confirm the change.'
-            )
-          : t('邮箱已更新', 'Email updated');
+        result = await postAccountSecurity(
+          'change-email',
+          {
+            newEmail: String(data.get('email')),
+            currentPassword: String(data.get('currentPassword')),
+            locale: p.zh ? 'zh' : 'en',
+          },
+          data
+        );
+        message = t(
+          '请先在当前邮箱批准更换，再打开新邮箱里的验证链接。',
+          'Approve the change in your current inbox, then verify the new address.'
+        );
       } else {
-        result = await authClient.changePassword({
+        result = await postAccountSecurity('change-password', {
           currentPassword: String(data.get('current')),
           newPassword: String(data.get('next')),
-          revokeOtherSessions: true,
         });
       }
-      if (result.error) throw new Error(result.error.message);
+      if (result.error)
+        throw new Error(
+          securityMessage(result.error, p.zh) ?? result.error.message
+        );
       if (form.id !== 'profile') form.reset();
       setNotice(message);
       router.refresh();
@@ -99,6 +111,7 @@ export function AccountPanel(p: Props) {
           t('保存失败，请重试', 'Could not save. Try again.')
       );
     } finally {
+      if (form.id === 'email') setChallengeReset((count) => count + 1);
       setBusy(false);
     }
   }
@@ -187,7 +200,7 @@ export function AccountPanel(p: Props) {
         <h2 className="text-xl font-semibold">
           {t('更改账户邮箱', 'Change account email')}
         </h2>
-        {p.mailEnabled ? (
+        {p.mailEnabled && p.providers.includes('credential') ? (
           <>
             <label>
               {t('新邮箱', 'New email')}
@@ -198,14 +211,35 @@ export function AccountPanel(p: Props) {
                 required
               />
             </label>
+            <label>
+              {t('当前密码', 'Current password')}
+              <input
+                className="block w-full rounded border p-2"
+                type="password"
+                name="currentPassword"
+                maxLength={128}
+                autoComplete="current-password"
+                required
+              />
+            </label>
+            <SecurityChallenge
+              action="email-change"
+              zh={p.zh}
+              reset={challengeReset}
+            />
             {button(t('更改邮箱', 'Change email'))}
           </>
         ) : (
           <p>
-            {t(
-              '邮件服务尚未启用，暂时无法更换邮箱。',
-              'Email changes will be available once email delivery is configured.'
-            )}
+            {p.mailEnabled
+              ? t(
+                  '请先通过邮件重设密码，为账户设置密码后再更换邮箱。',
+                  'Set an account password through email recovery before changing your email.'
+                )
+              : t(
+                  '邮件服务尚未启用，暂时无法更换邮箱。',
+                  'Email changes will be available once email delivery is configured.'
+                )}
           </p>
         )}
       </form>
@@ -219,6 +253,12 @@ export function AccountPanel(p: Props) {
         </h2>
         {p.providers.includes('credential') ? (
           <>
+            <Link href="/recover-password" className="text-sm underline">
+              {t(
+                '忘记当前密码？通过邮件重设',
+                'Forgot your password? Reset by email'
+              )}
+            </Link>
             <label>
               {t('当前密码', 'Current password')}
               <input

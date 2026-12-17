@@ -1,11 +1,24 @@
 import { EmailManager, ResendProvider } from '@/extensions/email';
+import { SpacemailProvider } from '@/extensions/email/spacemail';
 import { Configs, getAllConfigs } from '@/shared/models/config';
 
-/**
- * get email service with configs
- */
+export function isMailDeliveryConfigured(configs: Configs) {
+  return Boolean(
+    (process.env.SPACEMAIL_ADDRESS && process.env.SPACEMAIL_PASSWORD) ||
+      (configs.resend_api_key && configs.resend_sender_email)
+  );
+}
 export function getEmailServiceWithConfigs(configs: Configs) {
   const emailManager = new EmailManager();
+
+  const address = process.env.SPACEMAIL_ADDRESS;
+  const password = process.env.SPACEMAIL_PASSWORD;
+  if (address && password) {
+    emailManager.addProvider(
+      new SpacemailProvider({ address, password }),
+      true
+    );
+  }
 
   if (configs.resend_api_key) {
     emailManager.addProvider(

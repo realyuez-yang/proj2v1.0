@@ -3,6 +3,8 @@ import packageJson from '../../package.json';
 // Note: Environment variables are loaded via dotenv-cli in package.json scripts.
 // Next.js automatically loads .env files in the runtime, so no manual loading is needed here.
 
+export const pricingPageEnabled = process.env.PRICING_PAGE_ENABLED === 'true';
+
 export type ConfigMap = Record<string, string>;
 
 export const envConfigs: ConfigMap = {

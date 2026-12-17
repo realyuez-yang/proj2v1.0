@@ -1,3 +1,4 @@
+import { after } from 'next/server';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { oneTap } from 'better-auth/plugins';
 import { getLocale } from 'next-intl/server';
@@ -14,14 +15,14 @@ import {
 import { getUuid } from '@/shared/lib/hash';
 import { getClientIp } from '@/shared/lib/ip';
 import { grantCreditsForNewUser } from '@/shared/models/credit';
-import { getEmailService } from '@/shared/services/email';
+import {
+  getEmailService,
+  isMailDeliveryConfigured,
+} from '@/shared/services/email';
 import { grantRoleForNewUser } from '@/shared/services/rbac';
 
-// Best-effort dedupe to prevent sending verification emails too frequently.
-// This is especially helpful in dev/hot reload, transient network conditions,
-// and to add a server-side throttle beyond any client-side cooldown.
-const recentVerificationEmailSentAt = new Map<string, number>();
-const VERIFICATION_EMAIL_MIN_INTERVAL_MS = 60_000;
+import { notifyPasswordChange } from './password-notice';
+import { mailLimits, reserveLimits, sourceIp } from './security-limits';
 
 // Static auth options - NO database connection
 // This ensures zero database calls during build time
@@ -73,33 +74,12 @@ const authOptions = {
 // get auth options with configs
 export async function getAuthOptions(configs: Record<string, string>) {
   const emailVerificationEnabled =
-    configs.email_verification_enabled === 'true' && !!configs.resend_api_key;
+    configs.email_verification_enabled === 'true' &&
+    isMailDeliveryConfigured(configs);
 
   return {
     ...authOptions,
-    user: {
-      ...authOptions.user,
-      changeEmail: {
-        enabled: Boolean(configs.resend_api_key),
-        sendChangeEmailVerification: async ({
-          user,
-          newEmail,
-          url,
-        }: {
-          user: { email: string };
-          newEmail: string;
-          url: string;
-        }) => {
-          const service = await getEmailService(configs);
-          const result = await service.sendEmail({
-            to: user.email,
-            subject: '确认修改邮箱 / Confirm email change',
-            text: `确认将账户邮箱改为 ${newEmail} / Confirm this email change:\n${url}`,
-          });
-          if (!result.success) throw new Error('Email delivery failed');
-        },
-      },
-    },
+    disabledPaths: ['/change-email'],
     // Add database connection only when actually needed (runtime)
     database: envConfigs.database_url
       ? drizzleAdapter(db(), {
@@ -172,6 +152,43 @@ export async function getAuthOptions(configs: Record<string, string>) {
     },
     emailAndPassword: {
       enabled: configs.email_auth_enabled !== 'false',
+      revokeSessionsOnPasswordReset: true,
+      resetPasswordTokenExpiresIn: 1800,
+      onPasswordReset: async ({ user }: { user: { email: string } }) => {
+        after(() => notifyPasswordChange(user.email));
+      },
+      ...(isMailDeliveryConfigured(configs)
+        ? {
+            sendResetPassword: async ({
+              user,
+              url,
+              token,
+            }: {
+              user: { email: string };
+              url: string;
+              token: string;
+            }) => {
+              const origin = envConfigs.auth_url || envConfigs.app_url;
+              const callback = new URL(url).searchParams.get('callbackURL');
+              const localized =
+                callback &&
+                new URL(callback, origin).pathname === '/zh/recover-password';
+              const link = new URL(
+                localized ? '/zh/recover-password' : '/recover-password',
+                origin
+              );
+              link.hash = new URLSearchParams({ token }).toString();
+              const service = await getEmailService(configs);
+              const result = await service.sendEmail({
+                to: user.email,
+                subject: '雅思口语AI陪练 · 重设密码 / Reset your password',
+                text: `请在 30 分钟内打开以下链接设置新密码。如果你没有请求重置，可以忽略此邮件。\nOpen this link within 30 minutes to reset your password. If you did not request this, you can ignore this email.\n\n${link}`,
+              });
+              if (!result.success)
+                throw new Error('Reset email delivery failed');
+            },
+          }
+        : {}),
       requireEmailVerification: emailVerificationEnabled,
       // Avoid creating a session immediately after sign up when verification is required.
       autoSignIn: emailVerificationEnabled ? false : true,
@@ -192,22 +209,19 @@ export async function getAuthOptions(configs: Record<string, string>) {
               _request: Request
             ) => {
               try {
-                const key = String(user?.email || '').toLowerCase();
-                const now = Date.now();
-                const last = recentVerificationEmailSentAt.get(key) || 0;
-                if (key && now - last < VERIFICATION_EMAIL_MIN_INTERVAL_MS) {
-                  return;
-                }
-                if (key) {
-                  recentVerificationEmailSentAt.set(key, now);
-                }
+                const quota = await reserveLimits(
+                  mailLimits(
+                    user.email,
+                    _request ? sourceIp(_request) : undefined
+                  )
+                );
+                if (quota.retryAfter) return;
 
                 const emailService = await getEmailService(configs as any);
                 const logoUrl = envConfigs.app_logo?.startsWith('http')
                   ? envConfigs.app_logo
                   : `${envConfigs.app_url}${envConfigs.app_logo?.startsWith('/') ? '' : '/'}${envConfigs.app_logo || ''}`;
-                // Avoid blocking auth response on email sending.
-                await emailService.sendEmail({
+                const result = await emailService.sendEmail({
                   to: user.email,
                   subject: `Verify your email - ${envConfigs.app_name}`,
                   react: VerifyEmail({
@@ -216,8 +230,14 @@ export async function getAuthOptions(configs: Record<string, string>) {
                     url,
                   }),
                 });
-              } catch (e) {
-                console.log('send verification email failed:', e);
+                if (!result.success)
+                  console.warn(
+                    '[auth-security] verification email delivery failed'
+                  );
+              } catch {
+                console.warn(
+                  '[auth-security] verification email delivery failed'
+                );
               }
             },
           },

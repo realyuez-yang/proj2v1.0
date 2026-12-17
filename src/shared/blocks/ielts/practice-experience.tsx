@@ -107,12 +107,11 @@ const TARGET_OPTIONS = [6, 6.5, 7, 7.5];
 
 const COPY = {
   zh: {
-    prototype: '交互原型',
     demoTitle: '演示模式：进度只保存在当前浏览器',
     demoBody:
       '本页不会连接真实 AI、ASR 或评分服务。本机录音不会上传；示例报告只对应固定示例转写和示例时间点。',
     stepsLabel: 'Part 2 训练路径',
-    progress: '原型进度',
+    progress: '练习进度',
     reset: '重置演示进度',
     stepOf: (current: number) => `第 ${current} / ${STEP_IDS.length} 步`,
     titles: {
@@ -129,7 +128,7 @@ const COPY = {
     descriptions: {
       goal: '先记录目标分和当前水平。训练台会根据故事卡与练习状态推荐下一项任务。',
       questions: '这里展示 3 道公开练习主题的演示数据，不是雅思官方题库，也不承诺命中真实考试。',
-      interview: '完成 3–5 轮信息采集。你的回答会原样保存在浏览器，但本原型不会用 AI 分析它。',
+      interview: '完成 3–5 轮信息采集。你的回答会原样保存在浏览器，供你整理故事卡时参考。',
       story: '固定示例卡用于演示后续流程。你可以手动修改事实；确认前不能进入正式练习。',
       coverage: '查看每道题要保留什么、替换什么。接受映射后，才可进入对应题目的录音。',
       record: '可使用本机麦克风录音并试听，也可跳过麦克风进入固定示例流程。录音不会上传。',
@@ -171,12 +170,11 @@ const COPY = {
     confirmReset: '确认重置',
   },
   en: {
-    prototype: 'Interactive prototype',
     demoTitle: 'Demo mode: progress stays in this browser',
     demoBody:
       'This page does not connect to live AI, ASR, or scoring. Local recordings are never uploaded; sample reports only match the fixed transcript and timestamps.',
     stepsLabel: 'Part 2 practice path',
-    progress: 'Prototype progress',
+    progress: 'Practice progress',
     reset: 'Reset demo progress',
     stepOf: (current: number) => `Step ${current} of ${STEP_IDS.length}`,
     titles: {
@@ -193,7 +191,7 @@ const COPY = {
     descriptions: {
       goal: 'Save a target band and current level. The studio recommends what to do next from story and practice progress.',
       questions: 'These three public practice adaptations are demo data, not an official IELTS question bank or prediction.',
-      interview: 'Complete 3–5 collection turns. Answers stay in this browser, but this prototype does not analyse them with AI.',
+      interview: 'Complete 3–5 collection turns. Answers stay in this browser, ready to refer to while editing your story card.',
       story: 'The fixed sample card demonstrates the next steps. Edit the facts manually; practice stays locked until confirmation.',
       coverage: 'See what to keep and replace for each topic. A mapping must be accepted before recording.',
       record: 'Record and replay locally, or skip the microphone and enter the fixed sample flow. Audio is never uploaded.',
@@ -315,7 +313,13 @@ function HighlightedSegment({
   );
 }
 
-export function PracticeExperience({ locale }: { locale: string }) {
+export function PracticeExperience({
+  locale,
+  userId,
+}: {
+  locale: string;
+  userId: string;
+}) {
   const localeCode: Locale = locale === 'zh' ? 'zh' : 'en';
   const zh = localeCode === 'zh';
   const copy = COPY[localeCode];
@@ -327,7 +331,7 @@ export function PracticeExperience({ locale }: { locale: string }) {
   const round: 1 | 2 = searchParams.get('round') === '2' ? 2 : 1;
   const requestedAttemptId = searchParams.get('attempt');
 
-  const session = usePracticeSession();
+  const session = usePracticeSession(userId);
   const {
     state,
     hydrated,
@@ -705,8 +709,8 @@ export function PracticeExperience({ locale }: { locale: string }) {
                   ? `“${localize(story.title, localeCode)}”已覆盖 ${acceptedMappings} 道演示题。`
                   : `“${localize(story.title, localeCode)}” covers ${acceptedMappings} demo topics.`
                 : zh
-                  ? '原型会先采集你的回答，再让你查看并编辑一张固定示例卡。'
-                  : 'The prototype saves your answers, then lets you review and edit a fixed sample card.'}
+                  ? '先记下经历，再打开故事卡示例，换成自己的细节。'
+                  : 'Save your experience, then adapt the sample story card with your own details.'}
             </p>
           </div>
           <button
@@ -787,8 +791,8 @@ export function PracticeExperience({ locale }: { locale: string }) {
         <ShieldCheck size={18} />
         <span>
           {zh
-            ? '产品对外统一称“当季练习题”或“高频主题”。本原型不声称这些题目来自雅思官方，也不承诺考试命中。'
-            : 'The product uses “seasonal practice topics” or “high-frequency themes”. This prototype does not claim official IELTS sourcing or predict test questions.'}
+            ? '这里的练习题取材于常见口语主题，供你练习组织答案。'
+            : 'Use these common speaking topics to practise structuring an answer.'}
         </span>
       </div>
       <div className="footer-actions">
@@ -886,8 +890,8 @@ export function PracticeExperience({ locale }: { locale: string }) {
             <Info size={18} />
             <span>
               {zh
-                ? '原型只保存输入，不会根据回答自动生成故事。下一步会载入固定示例卡，供你手工编辑。'
-                : 'The prototype only stores answers. Next, it loads a fixed sample card for manual editing; it does not generate one from your answers.'}
+                ? '回答保存在当前浏览器。下一步可以打开示例卡，填入自己的经历。'
+                : 'Your answers stay in this browser. Next, adapt a sample card with details from your experience.'}
             </span>
           </div>
           <button
@@ -1371,7 +1375,6 @@ export function PracticeExperience({ locale }: { locale: string }) {
             <Info size={19} aria-hidden="true" />
             <div><strong>{copy.demoTitle}</strong><p>{copy.demoBody}</p></div>
           </div>
-          <span className="demo-badge">{copy.prototype}</span>
         </div>
 
         <div className="practice-layout">
@@ -1401,7 +1404,7 @@ export function PracticeExperience({ locale }: { locale: string }) {
 
           <main className="practice-main">
             <header className="step-heading">
-              <div><p className="eyebrow">{zh ? '雅思口语 Part 2 · 产品原型' : 'IELTS Speaking Part 2 · Product prototype'}</p><h1>{copy.titles[step]}</h1><p>{copy.descriptions[step]}</p></div>
+              <div><p className="eyebrow">{zh ? '雅思口语 Part 2' : 'IELTS Speaking Part 2'}</p><h1>{copy.titles[step]}</h1><p>{copy.descriptions[step]}</p></div>
               <span className="step-count">{copy.stepOf(stepIndex + 1)}</span>
             </header>
             {renderCurrentStep()}

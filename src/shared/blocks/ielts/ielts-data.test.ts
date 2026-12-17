@@ -12,10 +12,12 @@ import {
   calculateCollectionState,
   createDemoStoryDraft,
   createInitialPracticeSession,
+  deserializePracticeSession,
   getAttemptPair,
   getPracticeGate,
   PracticeAttempt,
   practiceSessionReducer,
+  practiceSessionStorageKey,
 } from './use-practice-session';
 
 test('overall score requires all four valid dimensions and rounds to a half band', () => {
@@ -218,4 +220,23 @@ test('a completed second attempt stays linked to its completed first attempt', (
   assert.equal(pair?.round2.id, round2.id);
   assert.equal(pair?.round2.reportId, DEMO_REPORTS.round2.id);
   assert.equal(pair?.round2.reportMatchesUserRecording, false);
+});
+
+test('each account has its own key and cannot inherit unowned practice progress', () => {
+  const firstKey = practiceSessionStorageKey('account-one');
+  const secondKey = practiceSessionStorageKey('account-two');
+  const initial = createInitialPracticeSession();
+  const saved = { ...initial, selectedQuestionId: null };
+  const storage = new Map([
+    ['ielts-practice-session:v1', JSON.stringify(saved)],
+    [firstKey, JSON.stringify(saved)],
+  ]);
+
+  const load = (key: string) =>
+    deserializePracticeSession(storage.get(key) ?? null);
+  assert.equal(load(secondKey).selectedQuestionId, initial.selectedQuestionId);
+  assert.equal(load(firstKey).selectedQuestionId, saved.selectedQuestionId);
+  storage.set(secondKey, JSON.stringify(initial));
+  storage.delete(secondKey);
+  assert.equal(load(firstKey).selectedQuestionId, saved.selectedQuestionId);
 });

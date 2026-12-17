@@ -1,4 +1,5 @@
 import { revalidateTag, unstable_cache } from 'next/cache';
+import { notLike } from 'drizzle-orm';
 
 import { db } from '@/core/db';
 import { envConfigs } from '@/config';
@@ -22,6 +23,7 @@ export async function saveConfigs(configs: Record<string, string>) {
     const results: any[] = [];
 
     for (const [name, configValue] of configEntries) {
+      if (name.startsWith('homepage:')) throw new Error('Reserved setting');
       const [upsertResult] = await tx
         .insert(config)
         .values({ name, value: configValue })
@@ -57,7 +59,10 @@ export const getConfigs = unstable_cache(
       return configs;
     }
 
-    const result = await db().select().from(config);
+    const result = await db()
+      .select()
+      .from(config)
+      .where(notLike(config.name, 'homepage:%'));
     if (!result) {
       return configs;
     }

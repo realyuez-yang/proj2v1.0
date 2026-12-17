@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { getAuth } from '@/core/auth';
 import { AccountPanel } from '@/shared/blocks/ielts/account-panel';
 import { getAllConfigs } from '@/shared/models/config';
+import { isMailDeliveryConfigured } from '@/shared/services/email';
 
 export default async function AccountPage({
   params,
@@ -31,7 +32,7 @@ export default async function AccountPage({
       joined={new Date(createdAt).toISOString().slice(0, 10)}
       verified={emailVerified}
       providers={accounts.map((a) => a.providerId)}
-      mailEnabled={!!configs.resend_api_key}
+      mailEnabled={isMailDeliveryConfigured(configs)}
     />
   );
 }

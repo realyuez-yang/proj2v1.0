@@ -15,7 +15,7 @@
       "items": [
         {
           "title": "练习路径",
-          "url": "/#how-it-works"
+          "url": "/how-to-practice"
         },
         {
           "title": "示例报告",
@@ -64,7 +64,7 @@
           "children": [
             {
               "title": "练习路径",
-              "url": "/#how-it-works",
+              "url": "/how-to-practice",
               "target": "_self"
             },
             {

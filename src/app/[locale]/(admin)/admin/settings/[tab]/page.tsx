@@ -4,14 +4,19 @@ import { PERMISSIONS, requireAllPermissions } from '@/core/rbac';
 import { Header, Main, MainHeader } from '@/shared/blocks/dashboard';
 import { FormCard } from '@/shared/blocks/form';
 import { getConfigs, saveConfigs } from '@/shared/models/config';
-import { getUserInfo } from '@/shared/models/user';
 import {
   getSettingGroups,
   getSettings,
   getSettingTabs,
 } from '@/shared/services/settings';
 import { Crumb } from '@/shared/types/blocks/common';
-import { Form as FormType } from '@/shared/types/blocks/form';
+import { FormSubmit, Form as FormType } from '@/shared/types/blocks/form';
+
+const settingsPermissions = [
+  PERMISSIONS.ADMIN_ACCESS,
+  PERMISSIONS.SETTINGS_READ,
+  PERMISSIONS.SETTINGS_WRITE,
+];
 
 export default async function SettingsPage({
   params,
@@ -21,9 +26,8 @@ export default async function SettingsPage({
   const { locale, tab } = await params;
   setRequestLocale(locale);
 
-  // Check if user has permission to read settings
   await requireAllPermissions({
-    codes: [PERMISSIONS.SETTINGS_READ, PERMISSIONS.SETTINGS_WRITE],
+    codes: settingsPermissions,
     redirectUrl: '/admin/no-permission',
     locale,
   });
@@ -42,60 +46,73 @@ export default async function SettingsPage({
 
   const tabs = await getSettingTabs(tab ?? 'auth');
 
-  const handleSubmit = async (data: FormData, passby: any) => {
-    'use server';
-
-    const user = await getUserInfo();
-
-    if (!user) {
-      throw new Error('no auth');
-    }
-
-    data.forEach((value, name) => {
-      configs[name] = value as string;
-    });
-
-    await saveConfigs(configs);
-
-    return {
-      status: 'success',
-      message: 'Settings updated',
-    };
-  };
-
-  let forms: FormType[] = [];
+  const forms: FormType[] = [];
 
   settingGroups.forEach((group) => {
     if (group.tab !== tab) {
       return;
     }
 
+    const groupSettings = settings.filter(
+      (setting) => setting.group === group.name && setting.tab === tab
+    );
+    const allowedNames = groupSettings.map((setting) => setting.name);
+
+    const handleSubmit: NonNullable<FormSubmit['handler']> = async (data) => {
+      'use server';
+
+      await requireAllPermissions({ codes: settingsPermissions });
+
+      const updates = new Map<string, string>();
+      for (const [name, value] of data) {
+        if (
+          !allowedNames.includes(name) ||
+          typeof value !== 'string' ||
+          updates.has(name)
+        ) {
+          return {
+            status: 'error',
+            message:
+              locale === 'zh'
+                ? '提交包含无效设置。'
+                : 'Invalid settings submitted.',
+          };
+        }
+        updates.set(name, value);
+      }
+
+      if (updates.size > 0) {
+        await saveConfigs(Object.fromEntries(updates));
+      }
+
+      return {
+        status: 'success',
+        message: locale === 'zh' ? '设置已更新。' : 'Settings updated.',
+      };
+    };
+
     forms.push({
       title: group.title,
       description: group.description,
-      fields: settings
-        .filter((setting) => setting.group === group.name)
-        .map((setting) => ({
-          name: setting.name,
-          title: setting.title,
-          type: setting.type as any,
-          placeholder: setting.placeholder,
-          group: setting.group,
-          options: setting.options,
-          tip: setting.tip,
-          value: setting.value,
-          attributes: setting.attributes,
-        })),
-      passby: {
-        provider: group.name,
-        tab: group.tab,
-      },
-      data: configs,
+      fields: groupSettings.map((setting) => ({
+        name: setting.name,
+        title: setting.title,
+        type: setting.type as any,
+        placeholder: setting.placeholder,
+        group: setting.group,
+        options: setting.options,
+        tip: setting.tip,
+        value: setting.value,
+        attributes: setting.attributes,
+      })),
+      data: Object.fromEntries(
+        allowedNames.map((name) => [name, configs[name]])
+      ),
       submit: {
         button: {
           title: t('edit.buttons.submit'),
         },
-        handler: handleSubmit as any,
+        handler: handleSubmit,
       },
     });
   });

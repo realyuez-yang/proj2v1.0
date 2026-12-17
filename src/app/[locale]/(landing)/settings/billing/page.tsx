@@ -1,6 +1,7 @@
 import moment from 'moment';
 import { getTranslations } from 'next-intl/server';
 
+import { pricingPageEnabled } from '@/config';
 import { Empty } from '@/shared/blocks/common';
 import { PanelCard } from '@/shared/blocks/panel';
 import { TableCard } from '@/shared/blocks/table';
@@ -197,15 +198,16 @@ export default async function BillingPage({
 
   let buttons: ButtonType[] = [];
   if (currentSubscription) {
-    buttons = [
-      {
-        title: t('view.buttons.adjust'),
-        url: '/pricing',
-        target: '_blank',
-        icon: 'Pencil',
-        size: 'sm',
-      },
-    ];
+    if (pricingPageEnabled)
+      buttons = [
+        {
+          title: t('view.buttons.adjust'),
+          url: '/pricing',
+          target: '_blank',
+          icon: 'Pencil',
+          size: 'sm',
+        },
+      ];
     if (currentSubscription.paymentUserId) {
       buttons.push({
         title: t('view.buttons.manage'),
@@ -216,7 +218,7 @@ export default async function BillingPage({
         variant: 'outline',
       });
     }
-  } else {
+  } else if (pricingPageEnabled) {
     buttons = [
       {
         title: t('view.buttons.subscribe'),

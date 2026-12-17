@@ -20,6 +20,7 @@ import {
 import { Input } from '@/shared/components/ui/input';
 import { Label } from '@/shared/components/ui/label';
 
+import { SecurityChallenge, securityMessage } from './security-challenge';
 import { SocialProviders } from './social-providers';
 
 export function SignIn({
@@ -36,6 +37,9 @@ export function SignIn({
   const t = useTranslations('common.sign');
   const [email, setEmail] = useState(defaultEmail || '');
   const [password, setPassword] = useState('');
+  const [challengeToken, setChallengeToken] = useState('');
+  const [needsChallenge, setNeedsChallenge] = useState(false);
+  const [challengeReset, setChallengeReset] = useState(0);
   const [loading, setLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
 
@@ -95,7 +99,19 @@ export function SignIn({
           onSuccess: (ctx) => {
             // Keep loading=true until navigation completes.
           },
+          ...(challengeToken
+            ? { headers: { 'x-captcha-response': challengeToken } }
+            : {}),
           onError: (e: any) => {
+            const message = securityMessage(e?.error, locale === 'zh');
+            if (e?.error?.code === 'CHALLENGE_REQUIRED')
+              setNeedsChallenge(true);
+            if (challengeToken) setChallengeReset((count) => count + 1);
+            if (message) {
+              toast.error(message);
+              setLoading(false);
+              return;
+            }
             const status = e?.error?.status;
             if (status === 403) {
               const normalizedCallbackUrl = stripLocalePrefix(callbackUrl);
@@ -166,12 +182,12 @@ export function SignIn({
               <div className="grid gap-2">
                 <div className="flex items-center">
                   <Label htmlFor="password">{t('password_title')}</Label>
-                  {/* <Link
-                    href="#"
-                    className="ml-auto inline-block text-sm underline"
+                  <Link
+                    href="/recover-password"
+                    className="ml-auto text-sm underline"
                   >
-                    Forgot your password?
-                  </Link> */}
+                    {t('forgot_password')}
+                  </Link>
                 </div>
 
                 <Input
@@ -182,6 +198,14 @@ export function SignIn({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
+                {needsChallenge && (
+                  <SecurityChallenge
+                    action="login"
+                    zh={locale === 'zh'}
+                    reset={challengeReset}
+                    onToken={setChallengeToken}
+                  />
+                )}
               </div>
 
               {/* <div className="flex items-center gap-2">

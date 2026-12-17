@@ -15,7 +15,7 @@
       "items": [
         {
           "title": "How it works",
-          "url": "/#how-it-works"
+          "url": "/how-to-practice"
         },
         {
           "title": "Sample feedback",
@@ -64,7 +64,7 @@
           "children": [
             {
               "title": "How it works",
-              "url": "/#how-it-works",
+              "url": "/how-to-practice",
               "target": "_self"
             },
             {

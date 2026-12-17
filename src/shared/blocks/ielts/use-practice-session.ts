@@ -15,7 +15,9 @@ import {
 } from './demo-data';
 
 export const PRACTICE_SESSION_SCHEMA_VERSION = 1 as const;
-export const PRACTICE_SESSION_STORAGE_KEY = 'ielts-practice-session:v1';
+export function practiceSessionStorageKey(userId: string): string {
+  return `ielts-practice-session:v1:user:${encodeURIComponent(userId)}`;
+}
 
 export type SelfLevel = 'not-set' | 'below-5' | '5-5.5' | '6-6.5' | '7-plus';
 export type CollectionStatus =
@@ -619,7 +621,8 @@ export interface UsePracticeSessionResult {
   canPracticeQuestion: (questionId: string, storyId?: string) => boolean;
 }
 
-export function usePracticeSession(): UsePracticeSessionResult {
+export function usePracticeSession(userId: string): UsePracticeSessionResult {
+  const storageKey = practiceSessionStorageKey(userId);
   const [state, dispatch] = useReducer(
     practiceSessionReducer,
     undefined,
@@ -628,24 +631,25 @@ export function usePracticeSession(): UsePracticeSessionResult {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    const stored = deserializePracticeSession(
-      window.localStorage.getItem(PRACTICE_SESSION_STORAGE_KEY)
-    );
-    dispatch({ type: 'hydrate', state: stored });
+    let stored: string | null = null;
+    try {
+      // Legacy browser-wide progress has no verified owner.
+      stored = window.localStorage.getItem(storageKey);
+    } catch {
+      // Continue with in-memory progress when browser storage is unavailable.
+    }
+    dispatch({ type: 'hydrate', state: deserializePracticeSession(stored) });
     setHydrated(true);
-  }, []);
+  }, [storageKey]);
 
   useEffect(() => {
     if (!hydrated) return;
     try {
-      window.localStorage.setItem(
-        PRACTICE_SESSION_STORAGE_KEY,
-        JSON.stringify(state)
-      );
+      window.localStorage.setItem(storageKey, JSON.stringify(state));
     } catch {
       // The demo remains usable when storage is unavailable or full.
     }
-  }, [hydrated, state]);
+  }, [hydrated, state, storageKey]);
 
   const setLocale = useCallback((locale: Locale) => {
     dispatch({ type: 'set_locale', locale });
@@ -865,12 +869,12 @@ export function usePracticeSession(): UsePracticeSessionResult {
 
   const resetSession = useCallback(() => {
     try {
-      window.localStorage.removeItem(PRACTICE_SESSION_STORAGE_KEY);
+      window.localStorage.removeItem(storageKey);
     } catch {
       // Reset the in-memory state even if storage is unavailable.
     }
     dispatch({ type: 'reset' });
-  }, []);
+  }, [storageKey]);
 
   const canPracticeQuestion = useCallback(
     (questionId: string, storyId: string = DEMO_STORY.id) =>

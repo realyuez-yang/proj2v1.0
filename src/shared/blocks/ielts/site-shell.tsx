@@ -9,10 +9,12 @@ import './ielts.css';
 
 export function IeltsSiteShell({
   children,
+  hiddenSections,
   locale,
 }: {
   children: React.ReactNode;
   locale: string;
+  hiddenSections: string[];
 }) {
   const zh = locale === 'zh';
   const pathname = usePathname();
@@ -31,10 +33,9 @@ export function IeltsSiteShell({
         menu: '打开导航菜单',
         close: '关闭导航菜单',
         tagline: '你的真实故事，值得被听见。',
-        note: 'Part 2 产品原型。练习进度保存在当前浏览器，录音不上传。',
+        note: '练习进度保存在当前浏览器，录音不上传。',
         disclaimer:
           '独立备考练习工具，非雅思官方服务。当前报告为示例数据，不代表真实评分或官方成绩。',
-        prototype: '交互原型',
       }
     : {
         name: 'IELTS StoryLab',
@@ -47,17 +48,16 @@ export function IeltsSiteShell({
         menu: 'Open navigation',
         close: 'Close navigation',
         tagline: 'Your real stories deserve to be heard.',
-        note: 'Part 2 prototype. Progress stays in this browser. Recordings are not uploaded.',
+        note: 'Progress stays in this browser. Recordings are not uploaded.',
         disclaimer:
           'An independent practice tool, not an official IELTS service. Reports use sample data and are not real assessments or official results.',
-        prototype: 'Interactive prototype',
       };
   const links = [
-    { href: '/#how-it-works', label: copy.process },
-    { href: '/#report-preview', label: copy.report },
-    { href: '/#faq', label: copy.faq },
+    { section: 'usage', href: '/how-to-practice', label: copy.process },
+    { section: 'report', href: '/#report-preview', label: copy.report },
+    { section: 'faq', href: '/#faq', label: copy.faq },
     { href: '/account', label: zh ? '个人中心' : 'My account' },
-  ];
+  ].filter((link) => !link.section || !hiddenSections.includes(link.section));
 
   return (
     <div className={`ielts-site${practice ? 'ielts-site-workspace' : ''}`}>
@@ -155,7 +155,15 @@ export function IeltsSiteShell({
             <div className="ielts-footer-links">
               <Link href="/practice?step=goal">{copy.workspace}</Link>
               <Link href="/practice?step=report&example=1">{copy.report}</Link>
-              <Link href="/#faq">{copy.faq}</Link>
+              <Link href="/privacy-policy">
+                {zh ? '隐私政策' : 'Privacy policy'}
+              </Link>
+              <Link href="/terms-of-service">
+                {zh ? '服务条款' : 'Terms of service'}
+              </Link>
+              {!hiddenSections.includes('faq') && (
+                <Link href="/#faq">{copy.faq}</Link>
+              )}
             </div>
           </div>
           <div className="ielts-footer-bottom">
@@ -163,7 +171,6 @@ export function IeltsSiteShell({
               <p>{copy.note}</p>
               <p>{copy.disclaimer}</p>
             </div>
-            <span className="ielts-prototype-label">{copy.prototype}</span>
           </div>
         </div>
       </footer>

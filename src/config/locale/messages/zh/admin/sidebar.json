@@ -94,6 +94,11 @@
   "bottom_nav": {
     "items": [
       {
+        "title": "首页管理",
+        "url": "/admin/homepage",
+        "icon": "House"
+      },
+      {
         "title": "设置",
         "url": "/admin/settings/general",
         "icon": "Settings"

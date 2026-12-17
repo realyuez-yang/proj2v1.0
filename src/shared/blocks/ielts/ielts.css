@@ -264,16 +264,6 @@
   color: #777a8f;
   line-height: 1.7;
 }
-.ielts-prototype-label {
-  display: inline-flex;
-  border: 1px solid #e4e3f4;
-  border-radius: 6px;
-  background: #f8f7ff;
-  color: #706aaa;
-  padding: 4px 9px;
-  font-size: 12px;
-  white-space: nowrap;
-}
 .ielts-site-workspace {
   background: #f6f7fc;
 }

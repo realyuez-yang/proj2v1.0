@@ -73,7 +73,7 @@
           {
             "title": "Build and map the story card",
             "description": "Confirm the facts, then see what stays, what changes and which angle to emphasise when the same story is used for a related prompt.",
-            "tag": "Planned target: 3–6 cards"
+            "tag": "Reusable story cards"
           },
           {
             "title": "Speak, review evidence, speak again",
@@ -169,8 +169,8 @@
             "answer": "No. Story collection can begin in Chinese, English or a natural mix so the facts are accurate. The timed Part 2 answer itself is practised in English."
           },
           {
-            "question": "What does the initial product plan cover?",
-            "answer": "The initial scope focuses on the Part 2 closed loop. Around 40 selected seasonal practice prompts and 3–6 reusable story cards are planning targets, so actual availability may evolve during development."
+            "question": "Can I practise the same question twice?",
+            "answer": "Yes. After your first attempt, record another answer to the same question. Keep the story and focus on your opening, details or ending."
           }
         ]
       },

@@ -94,6 +94,11 @@
   "bottom_nav": {
     "items": [
       {
+        "title": "Homepage editor",
+        "url": "/admin/homepage",
+        "icon": "House"
+      },
+      {
         "title": "Settings",
         "url": "/admin/settings/general",
         "icon": "Settings"

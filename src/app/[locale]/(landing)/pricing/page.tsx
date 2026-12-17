@@ -1,6 +1,8 @@
+import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { getThemePage } from '@/core/theme';
+import { pricingPageEnabled } from '@/config';
 import { getMetadata } from '@/shared/lib/seo';
 import { getCurrentSubscription } from '@/shared/models/subscription';
 import { getUserInfo } from '@/shared/models/user';
@@ -18,6 +20,8 @@ export default async function PricingPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
+  if (!pricingPageEnabled) return notFound();
+
   const { locale } = await params;
   setRequestLocale(locale);
 

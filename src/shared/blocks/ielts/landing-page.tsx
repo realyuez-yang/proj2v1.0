@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import {
   BookOpenText,
   BrainCircuit,
@@ -11,9 +12,10 @@ import {
   Sparkles,
   Target,
 } from 'lucide-react';
-import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/core/i18n/navigation';
+
+import { renderContent, type HomeContent } from './home-content';
 
 import './landing.css';
 
@@ -135,13 +137,17 @@ function SectionHeading({
   );
 }
 
-export async function IeltsLandingPage({ locale }: { locale: string }) {
-  const t = await getTranslations({ locale, namespace: 'pages.index' });
-  const page = t.raw('page') as IeltsLandingCopy;
+export function IeltsLandingPage({
+  locale,
+  content,
+}: {
+  locale: string;
+  content: HomeContent;
+}) {
+  const page: IeltsLandingCopy = renderContent(locale, content);
   const { hero, pain, usage, benefits, report, faq, cta } = page.sections;
-
-  return (
-    <div className="ielts-landing" lang={locale}>
+  const sections = {
+    hero: (
       <section className="ielts-hero" aria-labelledby="ielts-hero-title">
         <div className="ielts-orb ielts-orb-one" aria-hidden="true" />
         <div className="ielts-orb ielts-orb-two" aria-hidden="true" />
@@ -245,7 +251,9 @@ export async function IeltsLandingPage({ locale }: { locale: string }) {
           </div>
         </div>
       </section>
+    ),
 
+    pain: (
       <section
         className="ielts-section ielts-pain-section"
         aria-labelledby="pain-title"
@@ -273,7 +281,9 @@ export async function IeltsLandingPage({ locale }: { locale: string }) {
           </div>
         </div>
       </section>
+    ),
 
+    usage: (
       <section
         id="how-it-works"
         className="ielts-section ielts-steps-section"
@@ -306,7 +316,9 @@ export async function IeltsLandingPage({ locale }: { locale: string }) {
           </div>
         </div>
       </section>
+    ),
 
+    benefits: (
       <section
         id="features"
         className="ielts-section ielts-benefits-section"
@@ -340,7 +352,9 @@ export async function IeltsLandingPage({ locale }: { locale: string }) {
           </div>
         </div>
       </section>
+    ),
 
+    report: (
       <section
         id="report-preview"
         className="ielts-section ielts-report-section"
@@ -397,7 +411,9 @@ export async function IeltsLandingPage({ locale }: { locale: string }) {
           </article>
         </div>
       </section>
+    ),
 
+    faq: (
       <section
         id="faq"
         className="ielts-section ielts-faq-section"
@@ -415,7 +431,7 @@ export async function IeltsLandingPage({ locale }: { locale: string }) {
               <details key={item.question} open={index === 0}>
                 <summary>
                   {item.question}
-                  <span aria-hidden="true">+</span>
+                  <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 8h12M8 2v12"/></svg></span>
                 </summary>
                 <p>{item.answer}</p>
               </details>
@@ -423,7 +439,9 @@ export async function IeltsLandingPage({ locale }: { locale: string }) {
           </div>
         </div>
       </section>
+    ),
 
+    cta: (
       <section
         className="ielts-section ielts-final-cta"
         aria-labelledby="cta-title"
@@ -453,6 +471,15 @@ export async function IeltsLandingPage({ locale }: { locale: string }) {
           </div>
         </div>
       </section>
+    ),
+  };
+  return (
+    <div className="ielts-landing" lang={locale}>
+      {content.order
+        .filter((id) => !content.hidden.includes(id))
+        .map((id) => (
+          <Fragment key={id}>{sections[id]}</Fragment>
+        ))}
     </div>
   );
 }

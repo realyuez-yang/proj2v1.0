@@ -19,9 +19,9 @@ export async function proxy(request: NextRequest) {
     ? pathname.slice(locale.length + 1)
     : pathname;
 
-  // Only check authentication for admin routes
+  const practiceEntry = ['/practice','/how-to-practice'].includes(pathWithoutLocale);
   if (
-    pathWithoutLocale.startsWith('/admin') ||
+    practiceEntry || pathWithoutLocale.startsWith('/admin') ||
     pathWithoutLocale.startsWith('/settings') ||
     pathWithoutLocale.startsWith('/activity')
   ) {
@@ -53,7 +53,7 @@ export async function proxy(request: NextRequest) {
   // Remove Set-Cookie from public pages to allow caching
   // We exclude admin, settings, activity, and auth pages from this behavior
   if (
-    !pathWithoutLocale.startsWith('/admin') &&
+    !practiceEntry && !pathWithoutLocale.startsWith('/admin') &&
     !pathWithoutLocale.startsWith('/settings') &&
     !pathWithoutLocale.startsWith('/activity') &&
     !pathWithoutLocale.startsWith('/sign-') &&
